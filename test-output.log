@@ -1,0 +1,166 @@
+
+> mailmind-ai@1.0.0 test
+> npm run build && node --test tests/security.test.mjs
+
+
+> mailmind-ai@1.0.0 build
+> next build
+
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 8.0s
+   Linting and checking validity of types ...
+   Collecting page data ...
+(node:118) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+   Generating static pages (0/24) ...
+(node:125) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+   Generating static pages (6/24) 
+   Generating static pages (12/24) 
+   Generating static pages (18/24) 
+ ✓ Generating static pages (24/24)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                     Size  First Load JS
+┌ ƒ /                                          188 B         103 kB
+├ ○ /_not-found                                188 B         103 kB
+├ ƒ /api/auth/demo                             188 B         103 kB
+├ ƒ /api/auth/login                            188 B         103 kB
+├ ƒ /api/auth/logout                           188 B         103 kB
+├ ƒ /api/auth/me                               188 B         103 kB
+├ ƒ /api/auth/signup                           188 B         103 kB
+├ ƒ /api/emails                                188 B         103 kB
+├ ƒ /api/emails/[id]                           188 B         103 kB
+├ ƒ /api/emails/[id]/ai-reply                  188 B         103 kB
+├ ƒ /api/emails/[id]/ai-summary                188 B         103 kB
+├ ƒ /api/emails/[id]/reply                     188 B         103 kB
+├ ƒ /api/emails/[id]/summary                   188 B         103 kB
+├ ƒ /api/health                                188 B         103 kB
+├ ƒ /api/integrations/calendar/availability    188 B         103 kB
+├ ƒ /api/integrations/calendar/callback        188 B         103 kB
+├ ƒ /api/integrations/calendar/disconnect      188 B         103 kB
+├ ƒ /api/integrations/calendar/start           188 B         103 kB
+├ ƒ /api/integrations/gmail/callback           188 B         103 kB
+├ ƒ /api/integrations/gmail/disconnect         188 B         103 kB
+├ ƒ /api/integrations/gmail/start              188 B         103 kB
+├ ƒ /api/integrations/gmail/sync               188 B         103 kB
+├ ƒ /api/meetings                              188 B         103 kB
+├ ƒ /api/meetings/[id]                         188 B         103 kB
+├ ƒ /api/meetings/[id]/google-event            188 B         103 kB
+├ ƒ /api/settings                              188 B         103 kB
+├ ƒ /api/tasks                                 188 B         103 kB
+├ ƒ /api/tasks/[id]                            188 B         103 kB
+├ ƒ /dashboard                                 161 B         106 kB
+├ ○ /icon.svg                                    0 B            0 B
+├ ƒ /inbox                                   4.49 kB         111 kB
+├ ƒ /inbox/[id]                              7.61 kB         114 kB
+├ ƒ /login                                   2.43 kB         109 kB
+├ ƒ /meetings                                8.89 kB         115 kB
+├ ƒ /settings                                8.07 kB         114 kB
+├ ƒ /signup                                  2.31 kB         108 kB
+└ ƒ /tasks                                   7.49 kB         114 kB
++ First Load JS shared by all                 103 kB
+  ├ chunks/255-73938ce8a8eac1ad.js           46.6 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js      54.2 kB
+  └ other shared chunks (total)              1.93 kB
+
+
+ƒ Middleware                                 34.2 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+TAP version 13
+# (node:142) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: MailMind security and reliability
+    # Subtest: public routes, redirects, and security headers
+    ok 1 - public routes, redirects, and security headers
+      ---
+      duration_ms: 708.771341
+      type: 'test'
+      ...
+    # Subtest: signup validation, cookie flags, and account isolation setup
+    ok 2 - signup validation, cookie flags, and account isolation setup
+      ---
+      duration_ms: 147.081797
+      type: 'test'
+      ...
+    # Subtest: login validation, timing-safe failure path, logout, and throttling
+    ok 3 - login validation, timing-safe failure path, logout, and throttling
+      ---
+      duration_ms: 422.797851
+      type: 'test'
+      ...
+    # Subtest: CSRF guard, request-size guard, and API cache headers
+    ok 4 - CSRF guard, request-size guard, and API cache headers
+      ---
+      duration_ms: 30.625417
+      type: 'test'
+      ...
+    # Subtest: task CRUD, validation, filters, and persistence
+    ok 5 - task CRUD, validation, filters, and persistence
+      ---
+      duration_ms: 110.518675
+      type: 'test'
+      ...
+    # Subtest: meeting CRUD, validation, and cross-account isolation
+    ok 6 - meeting CRUD, validation, and cross-account isolation
+      ---
+      duration_ms: 87.874469
+      type: 'test'
+      ...
+    # Subtest: email read state, scoped access, wildcard escaping, and search injection
+    ok 7 - email read state, scoped access, wildcard escaping, and search injection
+      ---
+      duration_ms: 82.729221
+      type: 'test'
+      ...
+    # Subtest: reply approval, honest demo delivery, and AI setup errors
+    ok 8 - reply approval, honest demo delivery, and AI setup errors
+      ---
+      duration_ms: 104.853066
+      type: 'test'
+      ...
+    # Subtest: Gmail and Calendar configuration, permissions, and sensitive actions
+    ok 9 - Gmail and Calendar configuration, permissions, and sensitive actions
+      ---
+      duration_ms: 117.535921
+      type: 'test'
+      ...
+    # Subtest: settings validation and authorization
+    ok 10 - settings validation and authorization
+      ---
+      duration_ms: 40.880933
+      type: 'test'
+      ...
+    # Subtest: malformed input and unknown API handling
+    ok 11 - malformed input and unknown API handling
+      ---
+      duration_ms: 32.987324
+      type: 'test'
+      ...
+    1..11
+ok 1 - MailMind security and reliability
+  ---
+  duration_ms: 4394.242617
+  type: 'test'
+  ...
+# Database verified: integrity ok, sessions hashed, DB files are owner-only
+1..1
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4459.531501
