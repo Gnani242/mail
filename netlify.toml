@@ -1,0 +1,17 @@
+# The Next.js app lives in the mailmind/ subdirectory of this repository.
+[build]
+  base = "mailmind"
+  # Install from the lockfile first so the build works even when dependencies
+  # haven't been installed beforehand (otherwise "next: not found").
+  command = "npm ci && npm run build"
+  # Relative to the base directory. The Next.js adapter below turns this
+  # output into static assets and functions.
+  publish = ".next"
+
+[build.environment]
+  # The app uses the built-in node:sqlite module, which needs Node 22.5+
+  # (package.json "engines" and mailmind/.nvmrc both pin Node 22).
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
